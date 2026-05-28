@@ -1,0 +1,3 @@
+display_name: Guided Demo Video
+short_description: Create guided demo videos with Playwright and FFmpeg.
+default_prompt: Create a short guided demo video using the available runner. For browser-based apps, use a scripted Playwright flow, FFmpeg MP4 export, QA frames, privacy checks, camera zoom, and optional Oracle-inspired styling.

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guided Demo Video Fixture</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #1f2937;
+      background: #f7f7f4;
+    }
+    main {
+      max-width: 960px;
+      margin: 64px auto;
+      padding: 0 24px;
+    }
+    .panel {
+      background: #fff;
+      border: 1px solid #ddd8d2;
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 12px 36px rgba(31, 41, 55, 0.08);
+    }
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    button {
+      border: 0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      color: #fff;
+      background: #c74634;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    input[type="file"] {
+      display: none;
+    }
+    #result {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 6px;
+      background: #eef6ee;
+      min-height: 22px;
+    }
+    .sensitive {
+      display: inline-block;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main id="app">
+    <section class="panel">
+      <h1>Demo Fixture</h1>
+      <p>Minimal page for validating overlays, hidden upload inputs, privacy blur, and QA frames.</p>
+      <div class="row">
+        <button id="openTools">Open tools</button>
+        <label>
+          <button type="button" id="uploadButton">Upload sample</button>
+          <input id="hiddenUpload" type="file">
+        </label>
+      </div>
+      <div id="result">Ready</div>
+      <span class="sensitive">customer@example.com - SR40000000000</span>
+    </section>
+  </main>
+  <script>
+    document.getElementById('openTools').addEventListener('click', () => {
+      document.getElementById('result').textContent = 'Tools opened';
+    });
+    document.getElementById('uploadButton').addEventListener('click', () => {
+      document.getElementById('hiddenUpload').click();
+    });
+    document.getElementById('hiddenUpload').addEventListener('change', event => {
+      const file = event.target.files[0];
+      document.getElementById('result').textContent = file ? `Uploaded ${file.name}` : 'No file';
+    });
+  </script>
+</body>
+</html>

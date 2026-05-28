@@ -1,0 +1,19 @@
+# Generated videos, QA frames, auth state, and local run artifacts
+artifacts/
+.tmp-guided-demo-artifacts/
+.tmp-app-demo-artifacts/
+.tmp-web-demo-artifacts/
+**/.auth-storage-state.json
+**/*.webm
+**/*.mp4
+**/qa-frames/
+**/qa-final-frames/
+**/*review*.jpg
+**/*checkpoint*.png
+
+# Local dependencies and editor state
+node_modules/
+.DS_Store
+Thumbs.db
+.env
+.env.*

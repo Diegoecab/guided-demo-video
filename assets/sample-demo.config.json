@@ -1,0 +1,72 @@
+{
+  "name": "sample-guided-demo",
+  "startUrl": "sample-page.html",
+  "artifactDir": "../.tmp-guided-demo-artifacts",
+  "auth": { "mode": "none" },
+  "ready": { "selector": "#app" },
+  "demo": {
+    "language": "en",
+    "audience": "Slack channel",
+    "objective": "Show a short guided-demo-video smoke test",
+    "initialTitle": "Sample Web Demo",
+    "initialSubtitle": "A short selector-bound recording with privacy enabled",
+    "introMs": 1000
+  },
+  "overlay": {
+    "cardSize": "medium",
+    "position": "bottom-left",
+    "showProgress": true
+  },
+  "privacy": {
+    "reviewed": true,
+    "decision": "blur",
+    "reviewedBy": "sample config",
+    "safeDataConfirmed": false,
+    "reason": "Fixture contains sample sensitive labels; blur is the safe default.",
+    "blur": "default",
+    "allowUnblurred": false,
+    "blurSelectors": [".sensitive"],
+    "hideSelectors": []
+  },
+  "focus": {
+    "mode": "loupe",
+    "effect": "spotlight",
+    "spotlightZoom": true
+  },
+  "branding": {
+    "mode": "oracle-inspired",
+    "includeLogo": false
+  },
+  "video": {
+    "viewport": { "width": 1280, "height": 720 },
+    "fps": 30,
+    "crf": 20,
+    "maxSeconds": 30,
+    "tailMs": 700
+  },
+  "transcoder": {
+    "engine": "ffmpeg",
+    "requireFfprobe": true
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": "#openTools",
+      "title": "Open tools",
+      "subtitle": "Selector-bound spotlight tracks the real button",
+      "holdMs": 1200,
+      "spotlightZoom": true
+    },
+    {
+      "action": "uploadFile",
+      "selector": "#hiddenUpload",
+      "file": "sample-upload.txt",
+      "focus": "#uploadButton",
+      "title": "Hidden upload",
+      "subtitle": "The hidden input is attached and set directly",
+      "waitSelector": "#result",
+      "holdMs": 1400,
+      "spotlightZoom": true
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Sample upload content for guided-demo-video smoke tests.
